@@ -16,6 +16,7 @@ export default function Footer() {
       links: [
         { label: "Overview", href: "#overview" },
         { label: "Work", href: "#work" },
+        { label: "AgentOS", href: "#agentos" },
         { label: "Skills", href: "#skills" },
         { label: "Experience", href: "#experience" },
         { label: "Certifications", href: "#certifications" },

@@ -41,6 +41,9 @@
     "PostgreSQL",
     "LangChain",
     "LangGraph",
+    "LoRA",
+    "MLX-LM",
+    "DeepAgents",
     "OpenAI",
     "OpenRouter",
     "RAG",
@@ -51,6 +54,129 @@
   ],
 
   "projects": [
+    {
+      "title": "AgentOS",
+      "tag": "AI Agent Platform · Full-Stack AI Engineering",
+      "description": "AgentOS is an agent platform built with FastAPI, LangGraph, DeepAgents and PostgreSQL. It focuses on making AI agents reliable, observable, cost-aware, privacy-conscious and capable of handling real-world workflows.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "DeepAgents",
+        "PostgreSQL",
+        "Vercel",
+        "Render"
+      ],
+      "featured": true,
+      "links": [
+        { "label": "Live application", "url": "https://agent-os-frontend.vercel.app" },
+        { "label": "Backend API", "url": "https://agent-os-backend-s5b2.onrender.com" },
+        { "label": "Backend GitHub", "url": "https://github.com/PriyanshGupta2002/agent-os-backend" }
+      ],
+      "artColors": {
+        "from": "#0a84ff",
+        "to": "#0d111b",
+        "accent": "#5ac8fa"
+      },
+      "showcase": {
+        "eyebrow": "Featured project",
+        "subhead": "Reliability for real agent workflows.",
+        "overview": "AgentOS is a full-stack agent platform built with FastAPI, LangGraph, DeepAgents and PostgreSQL. The work focuses on the parts demos usually skip: transactional approvals, cost visibility, safe tool retries, context engineering, long-term memory and privacy-aware execution.",
+        "metrics": [
+          { "value": "311", "label": "Backend tests passing" },
+          { "value": "64", "label": "Frontend tests passing" },
+          { "value": "22", "label": "PII entity types detected" },
+          { "value": "3", "label": "Model routing tiers" }
+        ],
+        "architecture": [
+          {
+            "name": "Next.js + React",
+            "detail": "Typed chat workspace, usage dashboard, assistant feedback and idempotent API routes.",
+            "stack": "Next.js · React · TypeScript · Tailwind CSS"
+          },
+          {
+            "name": "FastAPI + LangGraph",
+            "detail": "DeepAgents orchestration, human-in-the-loop approvals, model routing and guarded tool execution.",
+            "stack": "Python · FastAPI · LangGraph · DeepAgents"
+          },
+          {
+            "name": "PostgreSQL",
+            "detail": "LangGraph checkpointing, AsyncPostgresStore memory, row-level locks and transactional outbox.",
+            "stack": "PostgreSQL · SQLAlchemy · AsyncPostgresStore"
+          },
+          {
+            "name": "Vercel + Render",
+            "detail": "Frontend on Vercel; FastAPI backend service on Render.",
+            "stack": "Vercel · Render"
+          }
+        ],
+        "capabilities": [
+          {
+            "title": "Transactional approval workflow",
+            "summary": "Human-in-the-loop approvals run behind row-level locking, ownership validation, savepoint-based transaction handling, idempotency protection and transactional outbox events.",
+            "detail": "Fixed an approval-flow failure involving SQLAlchemy MissingGreenlet and rollback-related idempotency behavior."
+          },
+          {
+            "title": "Usage & cost observability",
+            "summary": "Usage events are processed through a transactional outbox with invocation-level model pricing. Per-message costs are visible in USD and INR, backed by a usage dashboard with totals, daily trends, model breakdown and history.",
+            "detail": "Live USD-to-INR conversion keeps cost reporting current."
+          },
+          {
+            "title": "Intelligent model routing",
+            "summary": "Fast, Balanced and Reasoning tiers select a model based on the query, with ordered fallback models when a provider is unavailable."
+          },
+          {
+            "title": "Reliable tool execution",
+            "summary": "READ-only tools retry transient failures with exponential backoff and jitter, handling HTTP 429 and 5xx responses while respecting Retry-After. WRITE tools are never automatically retried."
+          },
+          {
+            "title": "Context engineering",
+            "summary": "DeepAgents-based summarization keeps conversations within a token budget while retaining recent messages, handling large tool outputs and using PII-aware summary prompts.",
+            "detail": "Summary state persists through the existing PostgreSQL checkpointer."
+          },
+          {
+            "title": "Long-term memory",
+            "summary": "User-scoped memory uses AsyncPostgresStore with deterministic extraction, deduplication and memory updates. Sensitive information is excluded by default."
+          },
+          {
+            "title": "Privacy & PII protection",
+            "summary": "Local PII detection covers 22 entity types — including Aadhaar, PAN, passport, driving licence, voter ID, UPI, IFSC, cards, email addresses and phone numbers — with checksum and contextual validation.",
+            "detail": "Centralized ALLOW, REDACT, BLOCK and REQUIRE_APPROVAL policies apply across LLM calls, MCP tools, memory, assistant responses and logs. No external PII detection API is used."
+          },
+          {
+            "title": "Assistant feedback",
+            "summary": "Like and dislike feedback with optional comments on assistant responses, plus improved usage popovers and dashboard tables for reviewing response cost and activity."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Clinical Information Extraction",
+      "tag": "AI · LoRA · Clinical NLP",
+      "description": "An experimental synthetic clinical information extraction pipeline built on Qwen3-1.7B-4bit with LoRA, MLX-LM and a strict JSON schema. It generates 2,000 synthetic notes with family-level splits, evaluates extraction quality and serves a local FastAPI API. Synthetic-only research; not clinically validated.",
+      "stack": [
+        "Qwen3-1.7B-4bit",
+        "LoRA",
+        "MLX-LM",
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Synthetic Data"
+      ],
+      "featured": true,
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/PriyanshGupta2002/clinical-extraction-llm" }
+      ],
+      "artColors": {
+        "from": "#0a84ff",
+        "to": "#30d158",
+        "accent": "#64d2ff"
+      }
+    },
     {
       "title": "Doc Query",
       "tag": "AI · RAG · Document Intelligence",

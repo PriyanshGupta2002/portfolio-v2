@@ -28,9 +28,11 @@ app/
   icon.svg            # Favicon (gradient monogram)
 components/
   Navbar.jsx          # Frosted sticky nav + mobile overlay menu (client)
-  Hero.jsx            # Dark aurora hero + pure-CSS MacBook mockup
+  Hero.jsx            # Pinned type-led ink hero with selected-systems index
   TechMarquee.jsx     # Infinite scrolling tech-stack ticker
-  FeaturedWork.jsx    # Product-style project cards (featured + grid)
+  FeaturedWork.jsx    # Scroll-driven horizontal project reel (all projects)
+  AgentOSShowcase.jsx # Featured AgentOS case-study section with pinned scroll system map
+  ScrollDirector.jsx  # Shared rAF scroll-progress engine for hero + AgentOS stage
   BentoSkills.jsx     # Bento-grid capabilities with animated skill bars
   ExperienceTimeline.jsx
   ContactCTA.jsx      # Black promo banner + social links
@@ -43,8 +45,8 @@ components/
 All placeholder content lives directly in the components:
 
 - **Name / tagline** — `Hero.jsx` (`hero__title`, `hero__gradient`, `hero__sub`)
-- **Projects** — `PROJECTS` array at the top of `FeaturedWork.jsx` (each card's gradient art
-  is driven by the `art` CSS variables)
+- **Projects** — `projects` array in `data/portfolio.json` (each card's gradient art is driven
+  by the `artColors` object; a `showcase` object drives the AgentOS feature section)
 - **Skills & bars** — `BARS` / chip arrays in `BentoSkills.jsx`
 - **Experience** — `ROLES` array in `ExperienceTimeline.jsx`
 - **Contact email & socials** — `ContactCTA.jsx`
