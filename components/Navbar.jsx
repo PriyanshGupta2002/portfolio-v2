@@ -7,6 +7,7 @@ import data from "@/data/portfolio.json";
 const LINKS = [
   { label: "Overview", href: "#overview" },
   { label: "Work", href: "#work" },
+  { label: "AgentOS", href: "#agentos" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Certifications", href: "#certifications" },
@@ -65,6 +66,7 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
+        <span className="nav__progress" aria-hidden="true" />
       </header>
 
       {/* Mobile menu overlay — a sibling of the header so its fixed

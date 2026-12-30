@@ -48,10 +48,10 @@ All mode-dependent color goes through CSS custom properties declared in
 | `--color-text-secondary` | `#6e6e73` | `#a1a1a6` | Subheads, descriptions |
 | `--color-text-mid` | `#424245` | `#b9b9be` | Chips, footer links, summaries |
 | `--color-text-tertiary` | `#86868b` | `#86868b` | Eyebrows, meta |
-| `--color-bg-light` (page sections) | `#ffffff` | `#000000` | `.section--light` |
-| `--color-bg-gray` (alt bands) | `#f5f5f7` | `#161617` | `.section--gray/flush`, marquee, footer |
-| `--color-card` | `#ffffff` | `#1d1d1f` | Cards on either band |
-| `--color-hairline` | `#d2d2d7` | `#424245` | Dividers, timeline rail |
+| `--color-bg-light` (page sections) | `#f7f4ee` | `#05070c` | `.section--light` |
+| `--color-bg-gray` (alt bands) | `#efeae2` | `#0b1018` | `.section--gray/flush`, marquee, footer |
+| `--color-card` | `#fffdf9` | `#11161f` | Cards on either band |
+| `--color-hairline` | `#d8cfc2` | `#2b3140` | Dividers, timeline rail |
 | `--color-link` | `#0066cc` | `#2997ff` | Arrow links |
 | `--color-blue` (buttons) | `#0071e3` (hover `#0077ed`) | same | Pills, CTAs |
 | Accent gradients | `#2997ff → #bf5af2 → #ff375f` | same | Hero tagline, icons, favicon |
@@ -89,14 +89,16 @@ Headlines end with a period ("Selected projects."). That is intentional voice.
 ## 6. Signature components
 
 - **Navbar** — fixed 48px (44px mobile), `backdrop-filter: saturate(180%) blur(20px)` over 80% surface, hairline shadow after 8px scroll, full-screen frosted overlay menu ≤833px
-- **Hero** — black section, three blurred aurora glows (blue/purple/pink, `drift` animation), current role/location metadata, pure-CSS MacBook mockup whose "screenshot" follows the active theme via scoped `--ui-*` vars
+- **Hero** — pinned ink stage with three blue-family aurora glows, oversized editorial name lockup, live readout row and a layered selected-systems index; scroll progress drives parallax through `--scroll-progress`
 - **Marquee** — seamless infinite scroll (list rendered twice, `translateX(-50%)` loop), pauses on hover
-- **Work cards** — gradient art from `--g1/--g2/--g3`, glass chip, watermark title, featured badge, concise technology chips, lift-on-hover
+- **Work reel** — pinned horizontal project reel; paper project cards travel sideways with vertical scroll, active card gets the blue accent border, and every project links out from the card
+- **AgentOS feature** — full-bleed ink section with a pinned system-map stage, architecture layers, verified metrics, capability cards, external links and a stack row; tokens `--color-ink-*` keep it consistently dark in both themes
+- **ScrollDirector** — one shared rAF loop writes `--scroll-progress` and active-step classes for `[data-scroll-stage]` elements; hero parallax and the AgentOS stage read those variables without React state updates
 - **Experience timeline** — current role is identified by its `Present` period and emphasized in the timeline
 - **Certifications** — verified credentials are data-driven cards with topic chips and an external verification link
-- **Bento** — animated skill bars: fill width animates to `--level` when parent `.reveal.is-visible`
-- **CTA banner** — black rounded promo tile with radial glow accents
-- **Footer** — multi-column 12px small-print, hairline-separated legal row
+- **Bento** — stone-ground editorial cards with a single blue accent, ink feature card and animated skill bars that fill to `--level` on reveal
+- **CTA banner** — ink rounded promo tile with restrained blue radial accents
+- **Footer** — ink-ground multi-column small-print with a hairline-separated legal row
 
 ## 7. Motion rules
 
@@ -111,6 +113,7 @@ Headlines end with a period ("Selected projects."). That is intentional voice.
 2. `<html>` carries `suppressHydrationWarning`
 3. Toggle (`components/ThemeToggle.jsx`) flips the class + persists; icons swap purely in CSS
 4. New colors MUST be added as tokens in both `:root` and `html.dark`
+5. New scroll-driven sections use `data-scroll-stage="flow|pin"` and read `--scroll-progress`; under reduced motion the stage becomes static and transforms are disabled
 
 ## 9. Accessibility
 
